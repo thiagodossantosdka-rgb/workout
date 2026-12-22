@@ -224,7 +224,8 @@ address{font-style:normal;margin:1.6em 0 1.2em;font-size:1.2rem}
   .palco-fundo{background:radial-gradient(90% 45% at 60% 70%,#33205f 0,#1d1529 55%,var(--noite) 100%)}
   .passo{align-items:flex-end;padding-bottom:96px;min-height:135vh}
   .passo-fim{min-height:115vh}
-  .passo::before{content:"";position:absolute;inset:auto 0 0;height:78vh;background:linear-gradient(transparent,rgba(20,17,24,.93) 45%)}
+  /* sombra de leitura: dissolve em cima e embaixo, passando do fim do bloco para não marcar a emenda */
+  .passo::before{content:"";position:absolute;inset:auto 0 -55vh;height:140vh;pointer-events:none;background:linear-gradient(rgba(20,17,24,0),rgba(20,17,24,.12) 9%,rgba(20,17,24,.45) 19%,rgba(20,17,24,.78) 28%,rgba(20,17,24,.9) 36%,rgba(20,17,24,.9) 50%,rgba(20,17,24,.76) 58%,rgba(20,17,24,.42) 71%,rgba(20,17,24,.12) 87%,rgba(20,17,24,0))}
   .passo>div{position:relative}
   .passo h2{font-size:clamp(2.7rem,12.5vw,4.4rem)}
   .guia,.pilates-grade,.kids-grade,.convenios-grade,.duvidas-grade,.onde-grade{grid-template-columns:minmax(0,1fr)}
