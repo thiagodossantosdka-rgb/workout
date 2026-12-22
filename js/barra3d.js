@@ -176,7 +176,10 @@
     var dist, dx, dy;
     if (cel) {
       dist = mix(3.4, 3.7, ini) / Math.min(asp, .75) * mix(1.12, 1.12, ini);
-      dx = mix(.12, -.04, ini); dy = mix(-1.04, .52, ini);
+      dx = mix(.12, -.04, ini); 
+      // a anilha da abertura nunca sobe atrás do texto, mesmo em telas baixas
+      var alt = H / W * canvas.clientWidth, raioPx = alt / 2 * 4.01 / dist;
+      dy = mix(Math.min(-1.04, 1 - 2 * (baseTexto + raioPx * 1.02) / alt), .52, ini);
     } else {
       dist = mix(4.75, 4.9, ini) * Math.max(1, 1.45 / asp);
       dx = mix(.57, .5, ini); dy = mix(-.1, 0, ini);
@@ -207,10 +210,11 @@
   var sujo = true, visivel = true, rodando = false, pronto = false, lentos = 0, ult = 0;
   var passos = [].slice.call(document.querySelectorAll('.passo'));
   var riscos = passos.map(function (e) { return e.querySelector('.desculpa'); });
-  var centros = [], cel = false;
+  var centros = [], cel = false, baseTexto = 0, prova = document.querySelector('.prova');
 
   function mapa() {
     cel = innerWidth < 821;
+    baseTexto = prova.getBoundingClientRect().bottom + scrollY; sujo = true;
     centros = passos.map(function (e) {
       var b = e.firstElementChild.getBoundingClientRect();
       // no celular o texto fica embaixo; o ponto de leitura é quando ele encosta na base da tela
